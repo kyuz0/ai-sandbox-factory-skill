@@ -1,0 +1,3 @@
+[submodule "upstream/ai-sandbox-factory"]
+	path = upstream/ai-sandbox-factory
+	url = https://github.com/kyuz0/ai-sandbox-factory.git
