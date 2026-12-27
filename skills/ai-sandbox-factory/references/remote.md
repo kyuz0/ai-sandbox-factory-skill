@@ -6,17 +6,16 @@ Use the approved SSH alias and the account that owns Factory state. Run the same
 ssh -T "$host" 'command -v ai-sandbox-factory && ai-sandbox-factory --version && ai-sandbox-factory list --json'
 ```
 
-If PATH differs, use the verified remote executable. For custom state put `--state-dir "$state"` before the subcommand consistently. Resolve workspace, mounts, settings files and local model ports on that host. Keep shell variables on the correct side of SSH. Use a quoted heredoc for multiple commands without secret input.
+If PATH differs, use the verified remote executable. For custom state put `--state-dir "$state"` before the subcommand consistently. Resolve workspace, mounts, settings files and local model ports on that host. Keep shell variables on the correct side of SSH. Pass a confirmed inventory name using Factory’s restricted name alphabet. Keep the remote command simple. You can parse JSON locally if the remote host lacks `jq`.
 
 ```sh
-ssh -T "$host" 'sh -se' <<'REMOTE'
-name=dev  # replace with the confirmed sandbox
-ai-sandbox-factory show "$name" --section containers --json
-ai-sandbox-factory models list "$name" --local --json
-REMOTE
+case "$name" in
+  ''|*[!a-z0-9-]*|-*) exit 1 ;;
+esac
+ssh -T "$host" "ai-sandbox-factory show $name --section containers --json"
 ```
 
-For the Factory manager, reserve the same free loopback port on both ends. Have the user open the one-use URL from their private terminal while forwarding stays up.
+For the Factory manager, reserve the same free loopback port on both ends. Have the user run the second command in a private terminal and open the one-use URL while forwarding stays up. Avoid launching a desktop client on a headless server.
 
 ```sh
 # Terminal 1

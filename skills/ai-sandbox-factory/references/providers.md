@@ -1,6 +1,6 @@
 # OpenRouter and other providers
 
-For a running sandbox, inspect existing connections and matching saved key references on the owning host.
+Factory routes hosted requests through its inference companion and updates the allowlist. Keep general web access unchanged. For a running sandbox, inspect existing connections and matching saved key references on the owning host.
 
 ```sh
 ai-sandbox-factory models connections "$name" --json
@@ -19,7 +19,7 @@ printf '%s\n' '{"provider":"openrouter"}' > "$work/connection.json"
 ai-sandbox-factory models connect "$name" --settings-file "$work/connection.json" --saved-key "$ref" --json
 ```
 
-Alternatively use `--key-stdin < "$private_key_file"` in place of `--saved-key "$ref"` with a key-only file on the target host. Turn tracing off. Use `--remember "$label"` only when asked to save for reuse. Keep raw credentials out of argv, settings, logs and chat. Recheck connection and key status. Remove your temporary connection file.
+Alternatively use `--key-stdin < "$private_key_file"` in place of `--saved-key "$ref"` with a key-only file on the target host. Run `set +x` before handling credentials. Use `--remember "$label"` only when asked to save for reuse. Keep raw credentials out of argv, settings, logs and chat. Recheck connection and key status. Remove your temporary connection file.
 
 ## Discover, test, select
 
@@ -27,7 +27,7 @@ Alternatively use `--key-stdin < "$private_key_file"` in place of `--saved-key "
 ai-sandbox-factory models list "$name" --provider openrouter --refresh --json
 ```
 
-Check `.warning` for fallback to saved results. Choose an exact `.models[].id` including its vendor prefix. A test sends a potentially billable request. Run only the requested operations.
+Check `.warning` for fallback to saved results. Choose an exact `.models[].id` including its vendor prefix. Only test with authorization for a potentially billable request. Selection and testing are independent.
 
 ```sh
 ai-sandbox-factory models test "$name" --provider openrouter --model "$model" --json

@@ -1,6 +1,6 @@
 # Source map
 
-Prefer the installed CLI’s help. For version-specific behavior use the corresponding [Factory release](https://github.com/kyuz0/ai-sandbox-factory/releases) or the optional pinned checkout. Resolve the skill directory through any symlink. From the repository root two levels above it, run `git submodule update --init --depth 1` then `git -C upstream/ai-sandbox-factory describe --tags --always`. Skip this for routine operations.
+Prefer the installed CLI’s help. For version-specific behavior use the corresponding [Factory release](https://github.com/kyuz0/ai-sandbox-factory/releases) or the optional pinned checkout. For copied installs use the links below. In a clone, resolve the skill directory through any symlink. From the repository root two levels above it, run `git submodule update --init --depth 1` then `git -C upstream/ai-sandbox-factory describe --tags --always`. Skip this for routine operations.
 
 [CLI examples](https://github.com/kyuz0/ai-sandbox-factory/blob/main/docs/cli.md) · [Hosted models](https://github.com/kyuz0/ai-sandbox-factory/blob/main/docs/hosted-models.md) · [Providers](https://github.com/kyuz0/ai-sandbox-factory/blob/main/docs/providers.md)
 

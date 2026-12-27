@@ -29,12 +29,15 @@ set -eu
 umask 077
 work=$(mktemp -d)
 ai-sandbox-factory show "$name" --section settings --json > "$work/current.json"
-jq --arg port "$port" '
+jq -e --arg port "$port" '
   def add_once($v): if index($v) then . else . + [$v] end;
-  {local_model_ports: ((.local_model_ports // "" | split(","))
-     | map(select(length > 0)) | add_once($port) | join(","))}
+  (.local_model_ports // "" | split(",") | map(select(length > 0))) as $ports
+  | ($port | tonumber) as $p
+  | if any($ports[]; split("-") | map(tonumber) | .[0] <= $p and $p <= .[-1])
+    then error("Port already configured. Refresh instead.") else . end
+  | {local_model_ports: (($ports + [$port]) | join(","))}
   + (if .network == "allowlist" then
-       {allowlist: ((.allowlist // "" | split("\n"))
+       {allowlist: ((.allowlist // "" | split("\n") | map(select(length > 0)))
          | add_once("local-model.internal:" + $port) | join("\n"))}
      else {} end)
   + (if (.model_providers // {} | has("local")) then {}
@@ -42,7 +45,7 @@ jq --arg port "$port" '
 ' "$work/current.json" > "$work/change.json"
 ```
 
-Follow [Edit](lifecycle.md#edit) with this same working directory. Expect possible container replacement. Recheck the port, then refresh and select only as requested. For a protected local server, check `credentials status "$name" --local --json` and see [Providers](providers.md).
+Continue at the preview in [Edit](lifecycle.md#edit) using this same directory and file. Expect possible container replacement. Recheck the port, then refresh and select only as requested. For a protected local server, check `credentials status "$name" --local --json` and see [Providers](providers.md).
 
 ## Separate media endpoints
 
@@ -54,5 +57,7 @@ ai-sandbox-factory models speech --source local --port "$tts" --output --json
 ai-sandbox-factory models images --port "$images" --json
 ai-sandbox-factory update "$name" --hermes-images "$images" "$image_model" --preview --json
 ```
+
+For voice, inspect `show "$name" --section controls --json` and merge the selected voice fields into the complete saved `options` before [previewing](lifecycle.md#edit).
 
 For Hermes image generation, apply the reviewed flags with `--revision "$revision"` in place of `--preview`. Verify generation and editing separately when requested. An image-capable chat model accepts pictures as input.

@@ -1,4 +1,4 @@
 interface:
   display_name: "AI Sandbox Factory"
   short_description: "Manage Factory sandboxes and model connections"
-  default_prompt: "Use $ai-sandbox-factory to refresh local models for my Hermes sandbox and verify the selected model."
+  default_prompt: "Use $ai-sandbox-factory to list my sandboxes and show which ones are running."
