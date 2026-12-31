@@ -69,7 +69,7 @@ dest="$HOME/.agents/skills/ai-sandbox-factory"
 
 In [Codex](https://developers.openai.com/codex/skills/), try `$ai-sandbox-factory List my sandboxes`. Pi also checks this location, so choose one installation if you use both.
 
-## Update
+## Update the skill
 
 For a Pi package, run `pi update git:github.com/kyuz0/ai-sandbox-factory-skill`. For a checkout, run `git pull --ff-only` from the repository root. Linked installations pick up changes directly. For Antigravity, move the previous copy outside the skills directory and repeat the copy command. Start a fresh session to load the changes.
 
@@ -77,6 +77,6 @@ For a Pi package, run `pi update git:github.com/kyuz0/ai-sandbox-factory-skill`.
 
 [SKILL.md](skills/ai-sandbox-factory/SKILL.md) directs the agent to a short guide for the task at hand. Each guide includes the commands to run and what to check.
 
-[Sandbox lifecycle](skills/ai-sandbox-factory/references/lifecycle.md) · [Local models](skills/ai-sandbox-factory/references/local.md) · [Hosted providers](skills/ai-sandbox-factory/references/providers.md) · [Remote access](skills/ai-sandbox-factory/references/remote.md) · [Troubleshooting](skills/ai-sandbox-factory/references/troubleshooting.md) · [Source map](skills/ai-sandbox-factory/references/source.md)
+[Sandbox lifecycle](skills/ai-sandbox-factory/references/lifecycle.md) · [Factory and container updates](skills/ai-sandbox-factory/references/updates.md) · [Local models](skills/ai-sandbox-factory/references/local.md) · [Hosted providers](skills/ai-sandbox-factory/references/providers.md) · [Remote access](skills/ai-sandbox-factory/references/remote.md) · [Troubleshooting](skills/ai-sandbox-factory/references/troubleshooting.md) · [Source map](skills/ai-sandbox-factory/references/source.md)
 
 If you cloned this repository and want an offline reference, run `git submodule update --init --depth 1` from the repository root. This checks out Factory’s source and docs under `upstream/ai-sandbox-factory`. The installed CLI’s help takes precedence if versions differ.

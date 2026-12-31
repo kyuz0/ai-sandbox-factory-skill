@@ -42,7 +42,7 @@ ai-sandbox-factory show "$name" --section settings --json
 ai-sandbox-factory show "$name" --section containers --json
 ```
 
-Compare affected fields privately. Remove only your temporary files. For **container image updates** use `update-containers "$name" --preview --json` and its own `--revision` on apply. Verify with `show "$name" --section updates --json`.
+Compare affected fields privately. Remove only your temporary files. For application or container upgrades, follow [Updates](updates.md).
 
 ## Delete
 
