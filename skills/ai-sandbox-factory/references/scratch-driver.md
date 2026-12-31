@@ -9,7 +9,7 @@ Work in Factory’s Python source. A driver runs on the **Factory host** and con
 3. Check installed runtimes, privileges and networking against the runtime’s documentation. On a Mac check `uname -sm`, [`sysctl -n kern.hv_support`](https://developer.apple.com/documentation/Hypervisor) and, for Podman, `podman machine list`. If using Apple’s Virtualization framework, check [VZVirtualMachine.isSupported](https://developer.apple.com/documentation/virtualization/vzvirtualmachine/issupported) and validate the guest configuration. Identify where the engine, mounts and guest actually live.
 4. Prove the smallest uncertain part on a disposable guest first. Can it boot a Linux guest with Docker, keep its disk, disable direct networking and provide a private transport to the actual workspace? If a requirement is missing, identify it. Keep ordinary Factory operations working.
 
-For the contract below see [the Scratch source](https://github.com/kyuz0/ai-sandbox-factory/tree/eeaabc69fbf89656434a9e113cb6ea3ae7d2d334/ai_sandbox_factory) or the [optional checkout](source.md). Check the target revision before editing.
+For the contract below see [the Scratch source](https://github.com/kyuz0/ai-sandbox-factory/tree/v2026.12.31.233517/ai_sandbox_factory) or the [optional checkout](source.md). Check the target revision before editing.
 
 ## Implement the host adapter
 

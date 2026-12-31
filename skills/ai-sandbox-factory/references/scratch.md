@@ -69,7 +69,7 @@ Only use **Workspace ports** when the VM needs a service in the main sandbox. Fo
 
 ## Request a VM from inside the sandbox
 
-Use the current `scratch.revision` from `sandbox_request` status. Use the [request example](https://github.com/kyuz0/ai-sandbox-factory/blob/eeaabc69fbf89656434a9e113cb6ea3ae7d2d334/docs/settings-requests.md#scratch-vm-requests) with the installed schema. Wait for `scratch.ready` before using SSH. Leave approvals at their defaults unless the owner requested delegation. Size changes always require review.
+Use the current `scratch.revision` from `sandbox_request` status. Use the [request example](https://github.com/kyuz0/ai-sandbox-factory/blob/v2026.12.31.233517/docs/settings-requests.md#scratch-vm-requests) with the installed schema. Wait for `scratch.ready` before using SSH. Leave approvals at their defaults unless the owner requested delegation. Size changes always require review.
 
 Try this in FrostPi or Hermes with Developer sites selected.
 
