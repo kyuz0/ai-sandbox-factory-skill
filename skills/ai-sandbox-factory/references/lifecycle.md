@@ -22,7 +22,7 @@ ai-sandbox-factory up "$name"
 ai-sandbox-factory show "$name" --section containers --json
 ```
 
-Build when images are needed. For an existing sandbox use `up "$name"` to start or `open "$name"` to launch the saved client. Use `down "$name"` to stop. Check state after each operation.
+Build when images are needed. For an existing sandbox use `up "$name"` to start or `open "$name"` to launch the saved client. Use `down "$name"` to stop. This also stops its [Scratch VM](scratch.md). Start the VM separately when needed. Check state after each operation.
 
 ## Edit
 
@@ -46,4 +46,4 @@ Compare affected fields privately. Remove only your temporary files. For applica
 
 ## Delete
 
-Only after explicit deletion instructions for the exact target, check ownership, mounts and active work. `ai-sandbox-factory delete "$name"` removes sandbox state including the private home. Keep host workspaces and shared resources intact. Verify inventory.
+Only after explicit deletion instructions for the exact target, check ownership, mounts and active work. `ai-sandbox-factory delete "$name"` removes sandbox state including the private home. **It also erases the Scratch VM and its disk.** Check for a VM first and flag this consequence before deletion. Keep host workspaces and shared resources intact. Verify inventory.

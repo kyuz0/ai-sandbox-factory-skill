@@ -1,11 +1,11 @@
 ---
 name: ai-sandbox-factory
-description: Manage AI Sandbox Factory sandboxes on the host or over SSH. Use to upgrade Factory, restart the web manager, review or apply container updates across sandboxes, create, inspect, edit, start, open, stop, update, troubleshoot or delete a sandbox, refresh local models and context limits, switch models in Pi, Hermes or OpenCode, or connect OpenRouter and other providers.
+description: Manage AI Sandbox Factory locally or over SSH. Use for sandbox setup, lifecycle and troubleshooting, Factory upgrades, manager restarts, container updates, model discovery and provider settings in Pi, Hermes or OpenCode. Check Scratch VM support, run Docker and preview sites, or build and test a Scratch driver for another OS or hypervisor.
 ---
 
 # AI Sandbox Factory
 
-Run the installed CLI as the sandbox owner on the target host. Resolve the host, state directory and exact sandbox name before making changes.
+For sandbox operations, run the installed CLI as the sandbox owner on the target host. Resolve the host, state directory and exact sandbox name before making changes.
 
 ```sh
 ai-sandbox-factory --version
@@ -18,6 +18,8 @@ Read only the relevant guide. Examples use shell variables for confirmed values 
 | --- | --- |
 | SSH, remote paths, private browser access | [Remote](references/remote.md) |
 | Create, open, edit settings, stop, delete | [Lifecycle](references/lifecycle.md) |
+| Check Scratch support, use a VM, preview a site or recover a VM | [Scratch VM](references/scratch.md) |
+| Port Scratch to another OS or hypervisor | [Build and test a driver](references/scratch-driver.md) |
 | Upgrade Factory, restart the manager, update containers or workspaces | [Updates](references/updates.md) |
 | Refresh, switch model, add port, check context or reasoning | [Local models](references/local.md) |
 | OpenRouter, saved keys, hosted providers, plugins | [Providers](references/providers.md) |

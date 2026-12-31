@@ -8,6 +8,7 @@ Paths below start in [ai_sandbox_factory/](https://github.com/kyuz0/ai-sandbox-f
 
 | Question | Files and anchors |
 | --- | --- |
+| Scratch support and lifecycle | `host_platform.py` → `SCRATCH_PROVIDERS`, `scratch.py` → `Driver`, [driver guide](scratch-driver.md) |
 | Start, open or delete | `cli_lifecycle.py`, `sandbox.py`, `operations.py` |
 | Upgrade Factory or update containers | `updates.py`, `manager.py`, `container_updates.py`, `container_batch.py` |
 | Which settings change or replace containers? | `cli_management.py`, `settings_plan.py`, `operations.py` → `preview_settings` |

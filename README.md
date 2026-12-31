@@ -15,6 +15,8 @@ If the new model looks right, follow up with “Use it in `research` and leave `
 | Edit settings | “Give `dev` 8 GB of memory. Check whether that will interrupt my work before applying it.” |
 | Connect a model | “Add port 8081 to my OpenCode sandbox. Keep the existing servers and show me the new models.” |
 | Use OpenRouter | “Connect my saved OpenRouter key to `research`. List available models without changing the default or sending a paid request.” |
+| [Use a Scratch VM](skills/ai-sandbox-factory/references/scratch.md) | “Check whether the server running Factory supports Scratch. If it does, show me how to test my Compose app in `dev`.” |
+| [Develop a Scratch driver](skills/ai-sandbox-factory/references/scratch-driver.md) | “Check what virtualization is available on this Mac and which parts of a Factory driver I can test here.” |
 | Troubleshoot | “Hermes still shows the old context window. Check what the server advertises and what Factory discovered.” |
 
 ## Install
@@ -79,4 +81,4 @@ For a Pi package, run `pi update git:github.com/kyuz0/ai-sandbox-factory-skill`.
 
 [Sandbox lifecycle](skills/ai-sandbox-factory/references/lifecycle.md) · [Factory and container updates](skills/ai-sandbox-factory/references/updates.md) · [Local models](skills/ai-sandbox-factory/references/local.md) · [Hosted providers](skills/ai-sandbox-factory/references/providers.md) · [Remote access](skills/ai-sandbox-factory/references/remote.md) · [Troubleshooting](skills/ai-sandbox-factory/references/troubleshooting.md) · [Source map](skills/ai-sandbox-factory/references/source.md)
 
-If you cloned this repository and want an offline reference, run `git submodule update --init --depth 1` from the repository root. This checks out Factory’s source and docs under `upstream/ai-sandbox-factory`. The installed CLI’s help takes precedence if versions differ.
+If you cloned this repository and want an offline reference, run `git submodule update --init --depth 1` from the repository root. This checks out Factory’s source and docs under `upstream/ai-sandbox-factory`. This reference includes the Scratch VM candidate. Check `ai-sandbox-factory scratch --help` on the Factory host to see whether your installation supports it.
